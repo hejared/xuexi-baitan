@@ -1,0 +1,28 @@
+# 本地配置与密钥
+.env
+.env.*
+!.env.example
+config.js
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+*.log
+
+# 真实用户数据导出与本地备份
+exports/
+players*.csv
+players*.json
+scores*.csv
+scores*.json
+backup*.json
+*.local.json
+
+# 本地调试与编辑器
+*.local
+*.tmp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
