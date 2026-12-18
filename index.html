@@ -470,8 +470,8 @@
   .levelup-pet .pet-svg{ width:165px; height:165px; }
   @keyframes spinHue{ to{ filter:hue-rotate(360deg) } }
   .who{ flex:1 1 auto; min-width:110px; }
-  .who b{ display:flex; flex-wrap:wrap; align-items:center; gap:3px 6px; font-size:13.5px; white-space:nowrap; }
-  .who b .nick{ min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .who b{ display:flex; flex-wrap:nowrap; align-items:center; gap:3px 6px; font-size:13.5px; white-space:nowrap; }
+  .who b .nick{ flex:0 1 auto; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .who b .nick-suffix{ flex:none; font-size:10.5px; font-weight:800; color:var(--sub); white-space:nowrap; }
   .mini-pet{
     flex:none; width:24px; height:24px; border-radius:8px; display:inline-grid; place-items:center;
@@ -484,6 +484,36 @@
   .nums b{ font-size:14px; line-height:1.3; }
   .nums b i{ font-style:normal; font-size:10px; color:var(--sub); font-weight:700; }
   .nums em{ font-style:normal; font-size:10.5px; color:var(--sub); }
+  /* 窄屏：昵称独占一行剩余宽度，星数/金币换到下方，保证长昵称+「玩家XXXX」横排完整不溢出 */
+  @media (max-width:560px){
+    .rank-row{
+      display:grid; grid-template-columns:18px 64px minmax(0,1fr);
+      grid-template-areas:"pos avatar who" "pos avatar nums";
+      gap:4px 8px; align-items:center;
+    }
+    .pos{ grid-area:pos; width:18px; align-self:start; margin-top:4px; }
+    .avatar-wrap, .rank-row.me .avatar-wrap{ grid-area:avatar; width:64px; height:64px; }
+    .avatar-wrap .avatar, .rank-row.me .avatar-wrap .avatar{ width:58px; height:58px; }
+    .avatar .pet-svg, .rank-row.me .avatar .pet-svg{ width:66px; height:66px; }
+    .who{ grid-area:who; min-width:0; }
+    .who b{ gap:3px 4px; }
+    .who b .mini-pet{ width:20px; height:20px; }
+    .who .mini-pet .pet-svg{ width:20px; height:20px; }
+    .who b .nick-suffix{ font-size:10px; }
+    .who b em{ padding:2px 5px; }
+    .nums{
+      grid-area:nums; text-align:left; flex-direction:row; flex-wrap:wrap;
+      gap:2px 8px; align-items:baseline;
+    }
+    .nums b{ font-size:13px; }
+  }
+  @media (max-width:380px){
+    .rank-row{ grid-template-columns:16px 56px minmax(0,1fr); gap:4px 6px; }
+    .pos{ width:16px; }
+    .avatar-wrap, .rank-row.me .avatar-wrap{ width:56px; height:56px; }
+    .avatar-wrap .avatar, .rank-row.me .avatar-wrap .avatar{ width:51px; height:51px; }
+    .avatar .pet-svg, .rank-row.me .avatar .pet-svg{ width:58px; height:58px; }
+  }
 
   /* ---------- 弹窗 / 提示 ---------- */
   .modal-mask{
@@ -491,6 +521,7 @@
     display:flex; align-items:center; justify-content:center; padding:22px; animation:fadeIn .2s ease;
   }
   .modal{
+    position:relative;
     width:100%; max-width:360px; background:var(--card); border-radius:24px; padding:24px 20px 20px;
     box-shadow:0 26px 60px rgba(0,0,0,.28); border:1px solid var(--line);
     text-align:center; animation:modalIn .3s cubic-bezier(.34,1.4,.64,1);
@@ -514,6 +545,13 @@
   .modal-btns{ display:flex; gap:10px; margin-top:16px; }
   .modal-btns .btn{ flex:1; padding:13px; font-size:14px; }
   .modal #modalClose, .modal [data-close]{ margin-top:14px; }
+  .modal .modal-x{
+    position:absolute; top:10px; right:10px; width:34px; height:34px; padding:0; margin-top:0;
+    display:grid; place-items:center; border-radius:50%; border:1px solid var(--line);
+    background:var(--bg); color:var(--sub); font-family:inherit; font-size:20px; font-weight:700;
+    line-height:1; cursor:pointer; transition:.18s;
+  }
+  .modal .modal-x:hover, .modal .modal-x:focus-visible{ color:var(--ink); border-color:var(--pri); }
 
   #toastRoot{ position:fixed; left:50%; bottom:96px; transform:translateX(-50%); z-index:130; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none; width:max-content; max-width:88vw; }
   .toast{
@@ -7776,13 +7814,15 @@ async function loginByAccount(raw) {
 }
 function openAccountGate() {
   showModal(
+    '<button class="modal-x" type="button" data-close aria-label="关闭欢迎弹窗">×</button>' +
     '<div class="settle-ico">🎫</div>' +
     '<h3>欢迎来到学习摆摊</h3>' +
     '<p class="sub">账号用来保存金币、星数和宠物，换设备也能接着用。创建后会生成 8 位账号，记得记下来。</p>' +
     '<div class="account-gate">' +
     '<button class="btn primary gate-btn" data-account-create>创建新账号</button>' +
     '<button class="btn primary gate-btn" data-account-login>已有账号，输入账号登录</button>' +
-    '</div>'
+    '</div>' +
+    '<div class="modal-btns"><button class="btn ghost" type="button" data-close>先逛逛，稍后再说</button></div>'
   );
 }
 function openAccountLogin() {
