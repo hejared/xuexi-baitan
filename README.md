@@ -93,12 +93,29 @@
 
 ## 截图
 
-截图文件统一放在 `docs/screenshots/`，当前预留以下位置：
+### 首页
 
-- 首页：`docs/screenshots/home.png`（待补充）
-- 做题：`docs/screenshots/quiz.png`（待补充）
-- 排行榜：`docs/screenshots/leaderboard.png`（待补充）
-- 宠物商店：`docs/screenshots/shop.png`（待补充）
+![首页](docs/screenshots/home.png)
+
+首页：宠物形象、最近 7 天金币进账与今日出摊任务。
+
+### 做题
+
+![做题](docs/screenshots/quiz.png)
+
+做题：C / Python 题库切换与按难度分组的题号进度列表。
+
+### 排行榜
+
+![排行榜](docs/screenshots/leaderboard.png)
+
+排行榜：C 语言段位榜、本周金币榜与番茄坚持榜，顶部可发起好友对战。
+
+### 宠物商店
+
+![宠物商店](docs/screenshots/pet-shop.png)
+
+宠物商店：宠物皮肤与网页主题兑换，支持预览和切换。
 
 ## 目录结构
 
@@ -110,7 +127,7 @@
 ├── supabase/
 │   └── schema.sql          # 建表、索引与 RLS 策略
 ├── docs/
-│   └── screenshots/        # 项目截图占位目录
+│   └── screenshots/        # 项目真实截图
 ├── LICENSE
 └── README.md
 ```
